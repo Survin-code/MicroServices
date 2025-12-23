@@ -1,0 +1,57 @@
+# ================================
+# .NET / C# Build Artifacts
+# ================================
+**/bin/
+**/obj/
+**/Debug/
+**/Release/
+
+# ================================
+# Rider / IDE / VS files
+# ================================
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+.idea/
+.vs/
+*.vs/
+*.vscode/
+
+# ================================
+# EF Core / Migrations
+# ================================
+# Optional: include migrations if you want DB schema tracked
+# **/Migrations/
+
+# ================================
+# Local Config / Secrets
+# ================================
+**/appsettings.Development.json
+**/secrets.json
+.env
+
+# ================================
+# Logs / Temporary files
+# ================================
+*.log
+*.tmp
+*.bak
+*.swp
+
+# ================================
+# NuGet / Packages
+# ================================
+*.nupkg
+**/packages/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ================================
+# Docker
+# ================================
+**/Dockerfile
+**/docker-compose.override.yml
+**/docker-compose.override.yaml

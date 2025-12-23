@@ -1,0 +1,78 @@
+
+version: '3.8'
+
+services:
+  # .NET Services
+  apigateway:
+    build:
+      context: .
+      dockerfile: ApiGateway/Dockerfile
+    ports:
+      - "8000:8080" # Expose the gateway to the host machine
+    networks:
+      - mentorone-network
+    depends_on:
+      - authservice
+      - courseservice
+      - enrollmentservice
+
+  authservice:
+    build:
+      context: .
+      dockerfile: AuthService/Dockerfile
+    networks:
+      - mentorone-network
+    depends_on:
+      - sqlserver
+      - rabbitmq
+
+  courseservice:
+    build:
+      context: .
+      dockerfile: CourseService/Dockerfile
+    networks:
+      - mentorone-network
+    depends_on:
+      - sqlserver
+      - rabbitmq
+
+  enrollmentservice:
+    build:
+      context: .
+      dockerfile: EnrollmentService/Dockerfile
+    networks:
+      - mentorone-network
+    depends_on:
+      - sqlserver
+      - rabbitmq
+      - courseservice # This service calls the course service directly
+
+  # Infrastructure Services
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=YourStrong!Password123 # IMPORTANT: Change this to a strong password
+    ports:
+      - "1433:1433" # Expose SQL Server port to the host for management tools
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    networks:
+      - mentorone-network
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"   # For application connections
+      - "15672:15672" # For the management UI
+    networks:
+      - mentorone-network
+
+# Define the network
+networks:
+  mentorone-network:
+    driver: bridge
+
+# Define the volume for data persistence
+volumes:
+  sqlserver-data:
